@@ -25,7 +25,6 @@ function render(){
  all('.period').forEach(g=>g.hidden=!g.querySelector('.paper:not([hidden])'))
  get('#count').textContent=cn?count+' 篇':count+(count===1?' paper':' papers')
  get('#empty').hidden=count!==0
- get('#record').hidden=role!=='all'||!!year.value||!!topic.value
  highlight()
 }
 all('option[data-cn]').forEach(o=>o.dataset.en=o.textContent)
