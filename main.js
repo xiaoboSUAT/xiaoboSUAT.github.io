@@ -6,7 +6,7 @@ nav.onclick=()=>toggle(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
 function highlight(){
 let i=all('section').filter(s=>s.getBoundingClientRect().top<=125).length-1
-if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)i=5
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)i=all("section").length-1
 all('nav a').forEach((a,j)=>a.classList.toggle('active',j===Math.max(0,i)))
 }
 addEventListener('scroll',highlight,{passive:true})
@@ -37,3 +37,12 @@ buttons.forEach(b=>b.onclick=()=>{role=b.dataset.role;render()})
 year.onchange=topic.onchange=render
 get('#reset').onclick=()=>{year.value=topic.value='';buttons[0].click()}
 render()
+
+const clips=all('.gallery video')
+clips.forEach(v=>v.addEventListener('play',()=>clips.forEach(x=>{if(x!==v)x.pause()})))
+all('.topics button').forEach(b=>b.onclick=()=>{
+ clips.forEach(v=>v.pause())
+ all('.topics button').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ all('.gallery figure').forEach(f=>f.hidden=f.dataset.group!==b.dataset.group)
+ highlight()
+})
