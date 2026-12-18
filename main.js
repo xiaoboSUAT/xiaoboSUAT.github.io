@@ -38,22 +38,11 @@ year.onchange=topic.onchange=render
 get('#reset').onclick=()=>{year.value=topic.value='';buttons[0].click()}
 render()
 
-const clips=all('#demos video')
+const clips=all('.gallery video')
 clips.forEach(v=>v.addEventListener('play',()=>clips.forEach(x=>{if(x!==v)x.pause()})))
 all('.topics button').forEach(b=>b.onclick=()=>{
  clips.forEach(v=>v.pause())
  all('.topics button').forEach(x=>x.setAttribute('aria-pressed',x===b))
  all('.gallery figure').forEach(f=>f.hidden=f.dataset.group!==b.dataset.group)
  highlight()
-})
-
-const feature=get('#cleaning'), jumps=all('.chapters button')
-jumps.forEach(b=>b.onclick=()=>{
- feature.currentTime=Number(b.dataset.start)
- feature.play().catch(()=>feature.focus())
- if(innerWidth<=650)feature.scrollIntoView({block:'center'})
-})
-feature.addEventListener('timeupdate',()=>{
- const active=jumps.filter(b=>Number(b.dataset.start)<=feature.currentTime).pop()
- jumps.forEach(b=>b.setAttribute('aria-current',b===active))
 })
